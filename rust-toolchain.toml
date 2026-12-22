@@ -1,6 +1,6 @@
 [toolchain]
-# egui 0.36 (via egui-sdl2 0.11) requires rustc >= 1.95.
-channel = "1.95.0"
+# egui 0.38 (via egui-sdl2 0.14) requires rustc >= 1.95.
+channel = "1.100.1"
 
 components = [
     "clippy",
