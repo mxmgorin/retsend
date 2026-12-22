@@ -104,11 +104,7 @@ const BAR_STRIPE: f32 = 3.0;
 
 /// The accent for what comes in, the warm color for what goes out.
 pub fn flow_color(outgoing: bool) -> egui::Color32 {
-    if outgoing {
-        warm()
-    } else {
-        accent()
-    }
+    if outgoing { warm() } else { accent() }
 }
 
 /// The cursor over `rect`, marked in `color` the way the theme draws it.

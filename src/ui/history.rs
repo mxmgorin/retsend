@@ -5,7 +5,7 @@
 
 use super::home::Hint;
 use super::icons::{self, Icon};
-use super::{fmt_bytes, mark, theme, truncate_middle, PATH_CHARS};
+use super::{PATH_CHARS, fmt_bytes, mark, theme, truncate_middle};
 use crate::app::AppCommand;
 use crate::transfer::history::{Direction, HistoryEntry, Outcome};
 use egui_sdl2::egui;

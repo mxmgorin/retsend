@@ -20,8 +20,8 @@ mod transfer;
 
 use crate::app::AppCommand;
 use crate::config::AppConfig;
-use crate::net::server::DECISION_TIMEOUT;
 use crate::net::NetService;
+use crate::net::server::DECISION_TIMEOUT;
 use crate::overlay::toast::ToastKind;
 use crate::overlay::{
     about::AboutView,
@@ -40,8 +40,8 @@ use crate::platform::window;
 use crate::transfer::history::History;
 use crate::transfer::inbound::FileState;
 use crate::transfer::outbound::{OutboundPhase, OutboundSession};
-use egui_sdl2::egui;
 use egui_sdl2::EguiWindow;
+use egui_sdl2::egui;
 use std::sync::atomic::Ordering;
 use std::time::{Duration, Instant};
 

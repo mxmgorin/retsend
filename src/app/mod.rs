@@ -4,12 +4,13 @@ mod command;
 
 pub use command::{AppCommand, Direction};
 
+use crate::config::AppConfig;
 use crate::config::input::KeyBindings;
 use crate::config::input::PadButton;
-use crate::config::AppConfig;
-use crate::event::user::UserEventSender;
 use crate::event::AppEventHandler;
+use crate::event::user::UserEventSender;
 use crate::net::NetService;
+use crate::overlay::Focus;
 use crate::overlay::browser::{BrowserMode, DirPurpose, Taken};
 use crate::overlay::controls::{Capture, ControlsRow, RemapStep};
 use crate::overlay::osk::{OskEvent, OskTarget};
@@ -17,7 +18,6 @@ use crate::overlay::routes::RouteCursor;
 use crate::overlay::settings::SettingsRow;
 use crate::overlay::tabs::Tab;
 use crate::overlay::transfer::Viewed;
-use crate::overlay::Focus;
 use crate::transfer::history::{History, HistoryEntry};
 use crate::transfer::outbound::{self, OutboundSession};
 use crate::ui::AppUi;

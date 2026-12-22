@@ -3,7 +3,7 @@
 
 use retsend::net::discovery::PeerRegistry;
 use retsend::net::protocol::{self, DeviceInfo};
-use retsend::net::{manual, server, NetShared, TransferSettings, Wake, WakeReason};
+use retsend::net::{NetShared, TransferSettings, Wake, WakeReason, manual, server};
 use rustls::pki_types::CertificateDer;
 use std::io::Read;
 use std::net::TcpStream;

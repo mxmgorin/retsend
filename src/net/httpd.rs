@@ -77,7 +77,7 @@ pub fn parse_request(reader: &mut impl BufRead) -> Result<Request, ParseError> {
             return Err(ParseError::new(
                 400,
                 format!("malformed request line `{line}`"),
-            ))
+            ));
         }
     };
     if !version.starts_with("HTTP/1.") {
@@ -345,7 +345,7 @@ fn read_line(reader: &mut impl BufRead, max: usize) -> std::io::Result<String> {
                 return Err(std::io::Error::new(
                     std::io::ErrorKind::UnexpectedEof,
                     "connection closed mid-line",
-                ))
+                ));
             }
             Ok(_) => {
                 if byte[0] == b'\n' {
@@ -483,9 +483,11 @@ mod tests {
         let mut cursor = Cursor::new(raw.as_bytes());
         let req = parse_request(&mut cursor).unwrap();
         let mut body = String::new();
-        assert!(body_reader(&mut cursor, &req)
-            .read_to_string(&mut body)
-            .is_err());
+        assert!(
+            body_reader(&mut cursor, &req)
+                .read_to_string(&mut body)
+                .is_err()
+        );
     }
 
     #[test]
@@ -557,8 +559,10 @@ mod tests {
 
         let mut out = Vec::new();
         respond_empty(&mut out, 403).unwrap();
-        assert!(String::from_utf8(out)
-            .unwrap()
-            .starts_with("HTTP/1.1 403 Forbidden\r\n"));
+        assert!(
+            String::from_utf8(out)
+                .unwrap()
+                .starts_with("HTTP/1.1 403 Forbidden\r\n")
+        );
     }
 }

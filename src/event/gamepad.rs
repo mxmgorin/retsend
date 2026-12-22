@@ -4,8 +4,8 @@
 //! machinery and bindings.toml arrive with the settings milestone.
 
 use crate::app::{AppCommand, Direction};
-use crate::config::input::PadButton;
 use crate::config::InputConfig;
+use crate::config::input::PadButton;
 use sdl2::controller::{Axis, Button};
 use std::time::{Duration, Instant};
 

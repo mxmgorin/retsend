@@ -4,7 +4,7 @@
 //! the landing screens is the icon, sharp at any zoom, and its orbit can turn
 //! while the device waits.
 
-use super::theme::{self, lerp_color, CORAL, SUN_TOP, TEAL};
+use super::theme::{self, CORAL, SUN_TOP, TEAL, lerp_color};
 use egui_sdl2::egui;
 use std::f32::consts::TAU;
 use std::time::Duration;

@@ -12,7 +12,7 @@ use std::io::{BufReader, Read, Write};
 use std::net::{Ipv4Addr, TcpListener, TcpStream};
 use std::path::PathBuf;
 use std::sync::atomic::Ordering;
-use std::sync::{mpsc, Arc};
+use std::sync::{Arc, mpsc};
 use std::thread::JoinHandle;
 use std::time::{Duration, Instant};
 
@@ -169,39 +169,43 @@ pub fn spawn(
     let live = Arc::new(std::sync::atomic::AtomicUsize::new(0));
     let handle = std::thread::Builder::new()
         .name("http-accept".into())
-        .spawn(move || loop {
-            let (mut stream, peer_addr) = match listener.accept() {
-                Ok(c) => c,
-                Err(e) => {
-                    log::warn!("accept failed: {e}");
+        .spawn(move || {
+            loop {
+                let (mut stream, peer_addr) = match listener.accept() {
+                    Ok(c) => c,
+                    Err(e) => {
+                        log::warn!("accept failed: {e}");
+                        continue;
+                    }
+                };
+                // `NetService::stop` sets the flag, then self-connects to unblock
+                // this accept — that throwaway connection lands here and exits.
+                if shared.shutdown.load(Ordering::SeqCst) {
+                    return;
+                }
+                let Some(slot) = ConnectionSlot::take(&live) else {
+                    log::warn!(
+                        "{MAX_CONNECTIONS} connections already live; turning {peer_addr} away"
+                    );
+                    // Plain HTTP gets the courtesy of a status; under TLS the
+                    // handshake hasn't happened, so there is nothing it could read.
+                    if tls.is_none() {
+                        let _ = stream.set_write_timeout(Some(IO_TIMEOUT));
+                        let _ = httpd::respond_empty(&mut stream, 429);
+                    }
                     continue;
+                };
+                let shared = shared.clone();
+                let tls = tls.clone();
+                let spawned = std::thread::Builder::new()
+                    .name(format!("http-{peer_addr}"))
+                    .spawn(move || {
+                        let _slot = slot;
+                        handle_connection(stream, &shared, tls)
+                    });
+                if let Err(e) = spawned {
+                    log::warn!("could not spawn connection thread: {e}");
                 }
-            };
-            // `NetService::stop` sets the flag, then self-connects to unblock
-            // this accept — that throwaway connection lands here and exits.
-            if shared.shutdown.load(Ordering::SeqCst) {
-                return;
-            }
-            let Some(slot) = ConnectionSlot::take(&live) else {
-                log::warn!("{MAX_CONNECTIONS} connections already live; turning {peer_addr} away");
-                // Plain HTTP gets the courtesy of a status; under TLS the
-                // handshake hasn't happened, so there is nothing it could read.
-                if tls.is_none() {
-                    let _ = stream.set_write_timeout(Some(IO_TIMEOUT));
-                    let _ = httpd::respond_empty(&mut stream, 429);
-                }
-                continue;
-            };
-            let shared = shared.clone();
-            let tls = tls.clone();
-            let spawned = std::thread::Builder::new()
-                .name(format!("http-{peer_addr}"))
-                .spawn(move || {
-                    let _slot = slot;
-                    handle_connection(stream, &shared, tls)
-                });
-            if let Err(e) = spawned {
-                log::warn!("could not spawn connection thread: {e}");
             }
         })?;
 

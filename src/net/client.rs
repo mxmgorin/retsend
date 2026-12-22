@@ -3,7 +3,7 @@
 //! worker thread (`crate::transfer::outbound`), never from the UI thread.
 
 use super::protocol::{
-    DeviceInfo, FileMeta, PrepareUploadRequest, PrepareUploadResponse, API_PREFIX,
+    API_PREFIX, DeviceInfo, FileMeta, PrepareUploadRequest, PrepareUploadResponse,
 };
 use std::collections::BTreeMap;
 use std::io::Read;
@@ -82,7 +82,7 @@ pub fn prepare_upload(
         Err(ureq::Error::StatusCode(403)) => return Err(PrepareError::Declined),
         Err(ureq::Error::StatusCode(409)) => return Err(PrepareError::Busy),
         Err(ureq::Error::StatusCode(code)) => {
-            return Err(PrepareError::Other(format!("peer answered {code}")))
+            return Err(PrepareError::Other(format!("peer answered {code}")));
         }
         Err(e) => return Err(PrepareError::Other(e.to_string())),
     };

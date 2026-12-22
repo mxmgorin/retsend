@@ -9,8 +9,8 @@ pub mod quit;
 pub mod user;
 
 use crate::app::{AppCommand, Direction};
-use crate::config::input::PadButton;
 use crate::config::InputConfig;
+use crate::config::input::PadButton;
 use crate::ui::AppUi;
 use gamepad::Gamepad;
 
@@ -56,7 +56,7 @@ pub(crate) fn swap_face(cmd: AppCommand) -> AppCommand {
     }
 }
 use keyboard::Keymap;
-pub use keyboard::{bind_key, effective_keys, key_label, Layout};
+pub use keyboard::{Layout, bind_key, effective_keys, key_label};
 use sdl2::event::Event;
 
 pub struct AppEventHandler {

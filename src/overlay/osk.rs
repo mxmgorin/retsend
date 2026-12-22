@@ -257,7 +257,7 @@ mod tests {
         osk.move_cursor(0, -1); // up to the 4-wide special row
         assert_eq!(osk.row, 3);
         assert_eq!(osk.col, 3); // clamped
-                                // Ok is the last special key.
+        // Ok is the last special key.
         assert!(matches!(
             osk.press(),
             Some(OskEvent::Committed(OskTarget::Alias, _))

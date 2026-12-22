@@ -3,7 +3,7 @@
 
 use retsend::net::discovery::PeerRegistry;
 use retsend::net::protocol::{self, DeviceInfo};
-use retsend::net::{server, NetShared, TransferSettings, Wake, WakeReason};
+use retsend::net::{NetShared, TransferSettings, Wake, WakeReason, server};
 use retsend::transfer::history::HistoryEntry;
 use retsend::transfer::outbound::{self, OutboundPhase};
 use std::net::TcpStream;

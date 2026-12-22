@@ -7,8 +7,8 @@ use crate::transfer::history::HistoryEntry;
 use crate::transfer::inbound::InboundSession;
 use crate::transfer::outbound::OutboundSession;
 use std::collections::VecDeque;
-use std::sync::atomic::Ordering;
 use std::sync::Arc;
+use std::sync::atomic::Ordering;
 use std::time::{Duration, Instant};
 
 /// Speed is measured over this trailing window.
