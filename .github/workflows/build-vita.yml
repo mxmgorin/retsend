@@ -22,7 +22,7 @@ permissions:
 env:
   # Tier 3: std is built from source, which needs nightly. Dated, so a nightly
   # regression can't break the build.
-  VITA_TOOLCHAIN: "nightly-2026-05-31"
+  VITA_TOOLCHAIN: "nightly-2026-12-21"
   CARGO_VITA_VERSION: "0.2.2"
   CARGO_NET_RETRY: "10"
   # vdpm at a known commit: its bootstrap names the seed release it fetches,
