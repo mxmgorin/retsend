@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- serde_json 1.0.157, past [RUSTSEC-2026-0649](https://rustsec.org/advisories/RUSTSEC-2026-0649), [-0650](https://rustsec.org/advisories/RUSTSEC-2026-0650) and [-0659](https://rustsec.org/advisories/RUSTSEC-2026-0659)
+- rustls-webpki 0.103.17, past [RUSTSEC-2026-0382](https://rustsec.org/advisories/RUSTSEC-2026-0382)
+
 ## [1.0.0] - 2026-10-18
 
 ### Added

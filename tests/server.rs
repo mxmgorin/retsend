@@ -668,9 +668,13 @@ impl rustls::server::danger::ClientCertVerifier for DemandsClientCert {
 }
 
 fn verify_schemes() -> rustls::crypto::WebPkiSupportedAlgorithms {
+    installed_provider().signature_verification_algorithms
+}
+
+fn installed_provider() -> Arc<rustls::crypto::CryptoProvider> {
     rustls::crypto::CryptoProvider::get_default()
         .expect("net::tls::install_provider ran before the server was built")
-        .signature_verification_algorithms
+        .clone()
 }
 
 #[test]
@@ -686,7 +690,9 @@ fn a_peer_demanding_a_client_certificate_gets_ours() {
     // The peer's own self-signed identity; our client trusts fingerprints,
     // not chains, so any certificate serves.
     let peer = rcgen::generate_simple_self_signed(vec!["peer".to_string()]).unwrap();
-    let server_config = rustls::ServerConfig::builder()
+    let server_config = rustls::ServerConfig::builder_with_provider(installed_provider())
+        .with_safe_default_protocol_versions()
+        .expect("the provider supports the default protocol versions")
         .with_client_cert_verifier(Arc::new(DemandsClientCert))
         .with_single_cert(
             vec![CertificateDer::from(peer.cert.der().to_vec())],

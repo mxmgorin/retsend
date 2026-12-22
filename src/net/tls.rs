@@ -28,7 +28,14 @@ pub struct Identity {
 /// Install ring as the process-wide rustls provider (idempotent). One
 /// provider serves both sides: our https server and ureq's client TLS.
 pub fn install_provider() {
-    let _ = rustls::crypto::ring::default_provider().install_default();
+    let _ = ring_provider().install_default();
+}
+
+/// rustls's provider backed by ring.
+// Deprecated for lacking post-quantum key exchange; kept for its portable build.
+#[allow(deprecated)]
+fn ring_provider() -> rustls::crypto::CryptoProvider {
+    rustls::crypto::ring::default_provider()
 }
 
 /// Load the persisted identity or generate a fresh one. Any problem with the
@@ -71,7 +78,9 @@ fn build(cert: Vec<u8>, key: Vec<u8>) -> Result<Identity, String> {
     let client_cert = client_cert(&cert, &key)?;
     let cert = CertificateDer::from(cert);
     let key = PrivateKeyDer::Pkcs8(PrivatePkcs8KeyDer::from(key));
-    let config = rustls::ServerConfig::builder()
+    let config = rustls::ServerConfig::builder_with_provider(Arc::new(ring_provider()))
+        .with_safe_default_protocol_versions()
+        .map_err(|e| format!("build server config: {e}"))?
         .with_no_client_auth()
         .with_single_cert(vec![cert], key)
         .map_err(|e| format!("build server config: {e}"))?;
