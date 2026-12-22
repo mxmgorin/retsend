@@ -45,7 +45,7 @@ log = "0.4"
 env_logger = "0.11"
 png = "0.18"
 # Certificate verification is off: LocalSend trusts the fingerprint, not a CA.
-ureq = { version = "3", default-features = false, features = ["rustls"] }
+ureq = { version = "3", default-features = false, features = ["rustls-no-provider"] }
 # A floor, not a pin: earlier 0.23 releases carry RUSTSEC-2024-0399 and
 # RUSTSEC-2026-0285.
 rustls = { version = "0.23.45", default-features = false, features = ["ring", "std"] }

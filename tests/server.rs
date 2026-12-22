@@ -593,9 +593,18 @@ fn https_serves_info_with_certificate_fingerprint() {
     assert_eq!(info.fingerprint, fingerprint);
     assert_eq!(info.protocol.as_deref(), Some("https"));
 
-    // A default (verifying) client must reject the self-signed certificate.
+    // A verifying client must reject the self-signed certificate.
+    let verifying: ureq::Agent = ureq::Agent::config_builder()
+        .tls_config(
+            ureq::tls::TlsConfig::builder()
+                .root_certs(ureq::tls::RootCerts::Specific(Arc::new(Vec::new())))
+                .build(),
+        )
+        .build()
+        .into();
     assert!(
-        ureq::get(format!("https://127.0.0.1:{port}/api/localsend/v2/info"))
+        verifying
+            .get(format!("https://127.0.0.1:{port}/api/localsend/v2/info"))
             .call()
             .is_err()
     );
