@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - serde_json 1.0.157, past [RUSTSEC-2026-0649](https://rustsec.org/advisories/RUSTSEC-2026-0649), [-0650](https://rustsec.org/advisories/RUSTSEC-2026-0650) and [-0659](https://rustsec.org/advisories/RUSTSEC-2026-0659)
 - rustls-webpki 0.103.17, past [RUSTSEC-2026-0382](https://rustsec.org/advisories/RUSTSEC-2026-0382)
+- Shapes that meet no longer leave a one-pixel seam on the software renderer at a fractional scale (egui-sdl2 0.14)
+- Resizing the window with `RETSEND_BLIT` no longer crashes or leaks memory (egui-sdl2 0.14)
 
 ## [1.0.0] - 2026-10-18
 

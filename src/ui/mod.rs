@@ -209,7 +209,7 @@ impl AppUi {
             let screen = ctx.content_rect();
             let ui = egui::Ui::new(
                 ctx.clone(),
-                egui::Id::new("splash"),
+                egui::Id::unique("splash"),
                 egui::UiBuilder::new().max_rect(screen),
             );
             ui.painter().rect_filled(screen, 0.0, theme::bg());
@@ -309,7 +309,7 @@ impl AppUi {
             // Panels go in an explicit root Ui: top-level `show` is deprecated.
             let mut root = egui::Ui::new(
                 ctx.clone(),
-                egui::Id::new("root_ui"),
+                egui::Id::unique("root_ui"),
                 egui::UiBuilder::new().max_rect(ctx.content_rect()),
             );
             root.set_clip_rect(ctx.content_rect());
@@ -660,8 +660,8 @@ pub(crate) fn scroll_to_cursor(
     key: impl std::hash::Hash + std::fmt::Debug,
     rect: egui::Rect,
 ) {
-    let slot = egui::Id::new("scrolled_cursor");
-    let row = egui::Id::new(key);
+    let slot = egui::Id::unique("scrolled_cursor");
+    let row = egui::Id::unique(key);
     if ui.ctx().data(|d| d.get_temp::<egui::Id>(slot)) == Some(row) {
         return;
     }
@@ -716,7 +716,7 @@ fn render_toasts(ctx: &egui::Context, toasts: &[(String, ToastKind)]) {
     if toasts.is_empty() {
         return;
     }
-    egui::Area::new(egui::Id::new("toasts"))
+    egui::Area::new(egui::Id::unique("toasts"))
         .anchor(egui::Align2::CENTER_BOTTOM, egui::vec2(0.0, -40.0))
         .interactable(false)
         .show(ctx, |ui| {

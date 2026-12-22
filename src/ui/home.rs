@@ -487,7 +487,7 @@ mod tests {
             ctx.begin_pass(input);
             let mut root = egui::Ui::new(
                 ctx.clone(),
-                egui::Id::new("root_ui"),
+                egui::Id::unique("root_ui"),
                 egui::UiBuilder::new().max_rect(ctx.content_rect()),
             );
             render(&mut root, data, &mut taps);

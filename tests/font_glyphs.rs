@@ -6,7 +6,7 @@
 //! and need no glyph.
 
 use egui_sdl2::egui;
-use egui_sdl2::egui::epaint::text::{FontDefinitions, Fonts, TextOptions};
+use egui_sdl2::egui::epaint::text::{FontDefinitions, Fonts, TextOptions, ViewportKey};
 
 /// Every glyph the UI relies on, with where it's used (for failure messages).
 const USED: &[(char, &str)] = &[
@@ -27,7 +27,7 @@ fn all_ui_glyphs_render() {
         .push("Hack".to_owned());
 
     let mut fonts = Fonts::new(TextOptions::default(), defs);
-    fonts.begin_pass(TextOptions::default());
+    fonts.begin_pass(TextOptions::default(), ViewportKey::default());
     let id = egui::FontId::proportional(16.0);
 
     let tofu: Vec<_> = USED

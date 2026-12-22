@@ -56,14 +56,14 @@ pub(crate) fn countdown_color(seconds_left: u32) -> egui::Color32 {
 pub fn render(ctx: &egui::Context, data: &PromptData, taps: &mut Vec<AppCommand>) {
     // Dim the screen underneath so the modal reads as blocking.
     let screen = ctx.content_rect();
-    egui::Area::new(egui::Id::new("prompt_backdrop"))
+    egui::Area::new(egui::Id::unique("prompt_backdrop"))
         .fixed_pos(screen.min)
         .show(ctx, |ui| {
             ui.painter().rect_filled(screen, 0.0, theme::SCRIM);
         });
 
     let countdown = countdown_color(data.seconds_left());
-    egui::Area::new(egui::Id::new("prompt"))
+    egui::Area::new(egui::Id::unique("prompt"))
         .anchor(egui::Align2::CENTER_CENTER, egui::vec2(0.0, 0.0))
         .show(ctx, |ui| {
             theme::card_frame(theme::accent()).show(ui, |ui| {

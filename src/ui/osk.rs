@@ -12,7 +12,7 @@ const KEY_RADIUS: f32 = 5.0;
 
 pub fn render(ctx: &egui::Context, osk: &Osk, taps: &mut Vec<AppCommand>) {
     let screen = ctx.content_rect();
-    egui::Area::new(egui::Id::new("osk"))
+    egui::Area::new(egui::Id::unique("osk"))
         .anchor(egui::Align2::CENTER_BOTTOM, egui::vec2(0.0, -8.0))
         .show(ctx, |ui| {
             theme::card_frame(theme::accent()).show(ui, |ui| {
