@@ -10,10 +10,10 @@ fn main() {
     // Re-run when the checked-out commit moves: watch HEAD and the ref it
     // points to (a commit rewrites the ref, not HEAD itself).
     println!("cargo:rerun-if-changed=.git/HEAD");
-    if let Ok(head) = std::fs::read_to_string(".git/HEAD") {
-        if let Some(refname) = head.strip_prefix("ref: ").map(str::trim) {
-            println!("cargo:rerun-if-changed=.git/{refname}");
-        }
+    if let Ok(head) = std::fs::read_to_string(".git/HEAD")
+        && let Some(refname) = head.strip_prefix("ref: ").map(str::trim)
+    {
+        println!("cargo:rerun-if-changed=.git/{refname}");
     }
 
     let commit = Command::new("git")

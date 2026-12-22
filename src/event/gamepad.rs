@@ -100,10 +100,10 @@ impl Gamepad {
         };
 
         if dir != self.stick_dir {
-            if let Some(old) = self.stick_dir {
-                if self.held.as_ref().is_some_and(|h| h.dir == old) {
-                    self.held = None;
-                }
+            if let Some(old) = self.stick_dir
+                && self.held.as_ref().is_some_and(|h| h.dir == old)
+            {
+                self.held = None;
             }
             if let Some(d) = dir {
                 commands.push(AppCommand::Nav(d));

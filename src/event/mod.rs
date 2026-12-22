@@ -121,10 +121,10 @@ impl AppEventHandler {
         match deadline {
             Some(delay) => {
                 let ms = delay.as_millis().min(u32::MAX as u128) as u32;
-                if ms > 0 {
-                    if let Some(event) = self.event_pump.wait_event_timeout(ms) {
-                        self.handle_event(event, ui, commands);
-                    }
+                if ms > 0
+                    && let Some(event) = self.event_pump.wait_event_timeout(ms)
+                {
+                    self.handle_event(event, ui, commands);
                 }
             }
             None => {

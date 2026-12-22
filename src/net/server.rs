@@ -323,10 +323,10 @@ fn handle_prepare_upload<S: Read + Write>(
     // A finished or abandoned session must not block new transfers forever.
     {
         let mut active = shared.active.lock().unwrap();
-        if let Some(session) = &*active {
-            if session.is_finished() || session.is_stale() {
-                *active = None;
-            }
+        if let Some(session) = &*active
+            && (session.is_finished() || session.is_stale())
+        {
+            *active = None;
         }
         if active.is_some() {
             return httpd::respond_empty(reader.get_mut(), 409);

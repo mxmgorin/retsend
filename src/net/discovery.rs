@@ -346,11 +346,11 @@ fn reply_to_announce(shared: &Arc<NetShared>, their_info: DeviceInfo, their_ip: 
                         .as_reader()
                         .take(MAX_PACKET as u64)
                         .read_to_string(&mut text);
-                    if let Ok(info) = serde_json::from_str::<DeviceInfo>(&text) {
-                        if info.fingerprint != me.fingerprint && shared.peers.upsert(info, their_ip)
-                        {
-                            shared.wake.wake(WakeReason::Peers);
-                        }
+                    if let Ok(info) = serde_json::from_str::<DeviceInfo>(&text)
+                        && info.fingerprint != me.fingerprint
+                        && shared.peers.upsert(info, their_ip)
+                    {
+                        shared.wake.wake(WakeReason::Peers);
                     }
                 }
                 Err(e) => {

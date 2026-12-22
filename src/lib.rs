@@ -66,7 +66,8 @@ pub fn run_app() -> std::process::ExitCode {
     if std::env::var_os("SDL_VIDEODRIVER").is_none()
         && std::env::var_os("WAYLAND_DISPLAY").is_some()
     {
-        std::env::set_var("SDL_VIDEODRIVER", "wayland");
+        // SAFETY: ahead of SDL init; the threads running so far never read the environment.
+        unsafe { std::env::set_var("SDL_VIDEODRIVER", "wayland") };
     }
 
     let app = sdl2::init()
@@ -87,7 +88,7 @@ pub fn run_app() -> std::process::ExitCode {
 /// SDL's Android shell (`SDLActivity`) `dlopen`s our cdylib and calls this on
 /// its own thread — Android's `src/main.rs`.
 #[cfg(target_os = "android")]
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "C" fn SDL_main(
     _argc: std::os::raw::c_int,
     _argv: *const *const std::os::raw::c_char,
@@ -109,11 +110,13 @@ fn android_startup(config: &mut config::AppConfig) {
 
     // egui-sdl2 synthesizes a pointer stream from finger events itself; SDL's own
     // synthesis would deliver every tap twice.
-    std::env::set_var("SDL_TOUCH_MOUSE_EVENTS", "0");
+    // SAFETY: ahead of SDL init and of every thread we spawn.
+    unsafe { std::env::set_var("SDL_TOUCH_MOUSE_EVENTS", "0") };
 
     // Untrapped, Back backgrounds the activity and the app never sees it. Trapped,
     // it arrives as an AC_BACK key — the only way out of a screen without a pad.
-    std::env::set_var("SDL_ANDROID_TRAP_BACK_BUTTON", "1");
+    // SAFETY: ahead of SDL init and of every thread we spawn.
+    unsafe { std::env::set_var("SDL_ANDROID_TRAP_BACK_BUTTON", "1") };
 }
 
 /// What a handheld launcher would export, for a platform that runs the binary
@@ -128,7 +131,8 @@ fn vita_env() {
         ("RETSEND_PANIC_FILE", "retsend-panic.log"),
     ] {
         if std::env::var_os(key).is_none() {
-            std::env::set_var(key, format!("{data}{file}"));
+            // SAFETY: ahead of SDL init and of every thread we spawn.
+            unsafe { std::env::set_var(key, format!("{data}{file}")) };
         }
     }
     for (key, value) in [
@@ -138,12 +142,14 @@ fn vita_env() {
         ("RETSEND_ALIAS", "PS Vita"),
     ] {
         if std::env::var_os(key).is_none() {
-            std::env::set_var(key, value);
+            // SAFETY: ahead of SDL init and of every thread we spawn.
+            unsafe { std::env::set_var(key, value) };
         }
     }
     // egui-sdl2 synthesizes a pointer stream from the front panel's fingers
     // itself; SDL's own synthesis would deliver every tap twice.
-    std::env::set_var("SDL_TOUCH_MOUSE_EVENTS", "0");
+    // SAFETY: ahead of SDL init and of every thread we spawn.
+    unsafe { std::env::set_var("SDL_TOUCH_MOUSE_EVENTS", "0") };
 }
 
 #[cfg(target_os = "android")]

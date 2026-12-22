@@ -63,10 +63,10 @@ pub fn env_browser_roots() -> Vec<String> {
 /// launcher points it at the device's ROMs root), else `~/Downloads` when it
 /// exists, else `received/` inside [`data_dir`].
 pub fn default_save_dir() -> String {
-    if let Ok(dir) = std::env::var("RETSEND_SAVE_DIR") {
-        if !dir.is_empty() {
-            return dir;
-        }
+    if let Ok(dir) = std::env::var("RETSEND_SAVE_DIR")
+        && !dir.is_empty()
+    {
+        return dir;
     }
     if let Ok(home) = std::env::var("HOME") {
         let downloads = format!("{home}/Downloads");

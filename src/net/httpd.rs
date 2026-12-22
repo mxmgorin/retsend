@@ -179,7 +179,7 @@ pub fn parse_request(reader: &mut impl BufRead) -> Result<Request, ParseError> {
 /// [`write_continue`] first when `expects_continue` is set, or the client will
 /// sit out its timeout. A chunked body is bounded only by its own framing, so
 /// callers buffering it in memory must cap it themselves.
-pub fn body_reader<'a, R: BufRead>(reader: &'a mut R, request: &Request) -> impl Read + 'a {
+pub fn body_reader<'a, R: BufRead>(reader: &'a mut R, request: &Request) -> impl Read + use<'a, R> {
     if request.chunked {
         Body::Chunked(ChunkedReader {
             inner: reader,
